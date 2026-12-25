@@ -1,182 +1,185 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EduNova AI</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, sans-serif;
-      color: #f5f3ff;
-      background:
-        radial-gradient(ellipse at 50% 18%, #30205c, transparent 48%),
-        #0b0d19;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 6%;
-      border-bottom: 1px solid #ffffff18;
-    }
-    .brand { font-size: 22px; font-weight: 750; }
-    .tag { color: #c4b5fd; font-size: 13px; }
-    main {
-      max-width: 850px;
-      margin: 0 auto;
-      padding: 64px 20px 32px;
-      text-align: center;
-    }
-    .orb {
-      width: 88px;
-      height: 88px;
-      margin: 0 auto 24px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%,
-        #e0e7ff, #818cf8 35%, #6d28d9 70%, #312e81);
-      box-shadow: 0 0 45px #8b5cf680;
-      font-size: 44px;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(32px, 6vw, 54px);
-      letter-spacing: -2px;
-    }
-    .subtitle { color: #c4c1d9; line-height: 1.6; }
-    .composer {
-      margin: 32px 0 20px;
-      padding: 16px;
-      border: 1px solid #8175ad;
-      border-radius: 22px;
-      background: #1d1b30;
-      text-align: left;
-    }
-    textarea {
-      width: 100%;
-      min-height: 85px;
-      resize: vertical;
-      border: 0;
-      outline: none;
-      background: transparent;
-      color: white;
-      font: inherit;
-    }
-    .actions { display: flex; justify-content: flex-end; }
-    button {
-      cursor: pointer;
-      font: inherit;
-      color: white;
-    }
-    .send {
-      border: 0;
-      border-radius: 12px;
-      padding: 10px 22px;
-      background: #7c3aed;
-    }
-    .send:disabled { opacity: .5; cursor: default; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    .card {
-      text-align: left;
-      padding: 18px;
-      border: 1px solid #ffffff20;
-      border-radius: 16px;
-      background: #ffffff0b;
-    }
-    .card:hover { background: #ffffff18; }
-    .card strong { display: block; margin: 8px 0; }
-    .card small { color: #c4c1d9; }
-    #status { color: #c4b5fd; text-align: left; }
-    footer {
-      text-align: center;
-      color: #aaa6c0;
-      padding: 28px 16px;
-      font-size: 14px;
-    }
-    @media (max-width: 600px) {
-      main { padding-top: 40px; }
-      .cards { grid-template-columns: repeat(2, 1fr); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduNova AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;font-family:system-ui,sans-serif;
+ color:#f5f3ff;
+ background:radial-gradient(ellipse at 50% 18%,#30205c,transparent 48%),#0b0d19
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 6%;border-bottom:1px solid #ffffff18
+}
+.brand{font-size:22px;font-weight:750}
+.tag{color:#c4b5fd;font-size:13px}
+main{max-width:850px;margin:auto;padding:55px 20px 32px;text-align:center}
+.orb{
+ width:78px;height:78px;margin:0 auto 20px;display:grid;place-items:center;
+ border-radius:50%;
+ background:radial-gradient(circle at 30% 25%,#e0e7ff,#818cf8 35%,#6d28d9 70%,#312e81);
+ box-shadow:0 0 45px #8b5cf680;font-size:40px
+}
+h1{margin:0;font-size:clamp(30px,6vw,48px);letter-spacing:-2px}
+.subtitle{color:#c4c1d9;line-height:1.6}
+#conversation{
+ display:none;text-align:left;margin:30px 0;
+ display:flex;flex-direction:column;gap:14px
+}
+.message{
+ max-width:85%;padding:14px 17px;border-radius:17px;
+ line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere
+}
+.user{align-self:flex-end;background:#6335b5}
+.assistant{align-self:flex-start;background:#201d35;border:1px solid #ffffff18}
+.composer{
+ margin:30px 0 20px;padding:16px;border:1px solid #8175ad;
+ border-radius:22px;background:#1d1b30;text-align:left
+}
+textarea{
+ width:100%;min-height:85px;resize:vertical;border:0;outline:none;
+ background:transparent;color:white;font:inherit
+}
+.actions{display:flex;justify-content:flex-end;gap:10px;align-items:center}
+button{cursor:pointer;font:inherit;color:white}
+.send{
+ border:0;border-radius:12px;padding:10px 22px;background:#7c3aed
+}
+.send:disabled{opacity:.5;cursor:default}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{
+ text-align:left;padding:18px;border:1px solid #ffffff20;
+ border-radius:16px;background:#ffffff0b
+}
+.card:hover{background:#ffffff18}
+.card strong{display:block;margin:8px 0}
+.card small{color:#c4c1d9}
+#status{color:#c4b5fd;text-align:left;min-height:20px}
+footer{text-align:center;color:#aaa6c0;padding:28px 16px;font-size:14px}
+@media(max-width:600px){
+ main{padding-top:35px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .message{max-width:95%}
+}
+</style>
 </head>
 <body>
-  <header>
-    <span class="brand">✦ EduNova AI</span>
-    <span class="tag">AI Assistant</span>
-  </header>
+<header>
+ <span class="brand">✦ EduNova AI</span>
+ <span class="tag">AI Assistant</span>
+</header>
 
-  <main>
-    <div class="orb" aria-hidden="true">✦</div>
-    <h1>How can I help you today?</h1>
-    <p class="subtitle">
-      Learn smarter. Explore further. Achieve more.
-    </p>
+<main>
+ <div class="orb" aria-hidden="true">✦</div>
+ <h1>How can I help you today?</h1>
+ <p class="subtitle">Learn smarter. Explore further. Achieve more.</p>
 
-    <form class="composer" id="chat">
-      <textarea id="message" aria-label="Your message"
-        placeholder="Ask EduNova AI anything..."></textarea>
-      <div class="actions">
-        <button class="send" id="send" disabled>Send ↑</button>
-      </div>
-      <p id="status" role="status"></p>
-    </form>
+ <section id="conversation" aria-live="polite"></section>
 
-    <div class="cards">
-      <button class="card" data-prompt="Help me study ">
-        🎓 <strong>Study AI</strong>
-        <small>Learn a new topic</small>
-      </button>
-      <button class="card" data-prompt="Help me write code for ">
-        💻 <strong>Coding AI</strong>
-        <small>Build and debug</small>
-      </button>
-      <button class="card" data-prompt="Help me write ">
-        ✍️ <strong>Writing AI</strong>
-        <small>Draft and create</small>
-      </button>
-      <button class="card" data-prompt="Explain the research on ">
-        🔍 <strong>Research AI</strong>
-        <small>Explore a subject</small>
-      </button>
-    </div>
-  </main>
+ <form class="composer" id="chat">
+  <textarea id="message" aria-label="Your message"
+   placeholder="Ask EduNova AI anything..."></textarea>
+  <div class="actions">
+   <button class="send" id="send" disabled>Send ↑</button>
+  </div>
+  <p id="status" role="status"></p>
+ </form>
 
-  <footer>Founded by Himakarthik Saladgu</footer>
+ <div class="cards">
+  <button type="button" class="card" data-prompt="Help me study ">
+   🎓 <strong>Study AI</strong><small>Learn a new topic</small>
+  </button>
+  <button type="button" class="card" data-prompt="Help me write code for ">
+   💻 <strong>Coding AI</strong><small>Build and debug</small>
+  </button>
+  <button type="button" class="card" data-prompt="Help me write ">
+   ✍️ <strong>Writing AI</strong><small>Draft and create</small>
+  </button>
+  <button type="button" class="card" data-prompt="Explain the research on ">
+   🔍 <strong>Research AI</strong><small>Explore a subject</small>
+  </button>
+ </div>
+</main>
 
-  <script>
-    const form = document.getElementById("chat");
-    const message = document.getElementById("message");
-    const send = document.getElementById("send");
-    const status = document.getElementById("status");
+<footer>Founded by Himakarthik Saladgu</footer>
 
-    message.addEventListener("input", () => {
-      send.disabled = !message.value.trim();
-      status.textContent = "";
-    });
+<script>
+const form=document.getElementById("chat");
+const input=document.getElementById("message");
+const send=document.getElementById("send");
+const status=document.getElementById("status");
+const conversation=document.getElementById("conversation");
 
-    document.querySelectorAll(".card").forEach(card => {
-      card.addEventListener("click", () => {
-        message.value = card.dataset.prompt;
-        send.disabled = false;
-        status.textContent = "";
-        message.focus();
-      });
-    });
+let history=[];
+let busy=false;
 
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      if (!message.value.trim()) return;
-      status.textContent =
-        "Homepage preview: the AI connection is not set up yet.";
-    });
-  </script>
+function addMessage(role,text){
+ const bubble=document.createElement("div");
+ bubble.className="message "+role;
+ bubble.textContent=text;
+ conversation.appendChild(bubble);
+ conversation.style.display="flex";
+ bubble.scrollIntoView({behavior:"smooth",block:"nearest"});
+ return bubble;
+}
+
+input.addEventListener("input",()=>{
+ send.disabled=!input.value.trim()||busy;
+ status.textContent="";
+});
+
+document.querySelectorAll(".card").forEach(card=>{
+ card.addEventListener("click",()=>{
+  input.value=card.dataset.prompt;
+  input.focus();
+  send.disabled=false;
+ });
+});
+
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const question=input.value.trim();
+ if(!question||busy)return;
+
+ busy=true;
+ send.disabled=true;
+ input.value="";
+ addMessage("user",question);
+
+ const loading=addMessage("assistant","EduNova is thinking...");
+ status.textContent="";
+
+ history.push({role:"user",content:question});
+
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({messages:history.slice(-12)})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok)throw new Error(data.error||"AI service unavailable.");
+  if(!data.reply)throw new Error("The AI returned an empty response.");
+
+  loading.textContent=data.reply;
+  history.push({role:"assistant",content:data.reply});
+
+ }catch(error){
+  loading.textContent="Sorry, I couldn't get a response. "+error.message;
+  history.pop();
+ }finally{
+  busy=false;
+  send.disabled=!input.value.trim();
+  input.focus();
+ }
+});
+</script>
 </body>
 </html>
